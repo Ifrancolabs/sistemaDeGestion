@@ -480,3 +480,24 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+.adal
+.agents
+.aider-desk
+.agents
+.bob
+.claude
+.codeartsdoer
+.codebuddy
+.codemaker
+.continue
+.forge
+.inferencesh
+.jazz
+.kode
+.lingma
+.moxby
+.neovate
+.terramind
+.tinycloud
+.trae
+data

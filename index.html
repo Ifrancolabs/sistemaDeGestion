@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión Académica — Consola C#</title>
+  <!-- Fuentes opcionales (con fallback nativo del sistema si no hay conexión) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script type="module" src="./js/main.js"></script>
+</head>
+
+<body>
+  <!-- =========================================================
+       WORKBENCH HEADER
+       ========================================================= -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 5 7 8 4 11" />
+            <line x1="8.5" y1="11" x2="12" y2="11" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>Gestión Académica</h1>
+          <span class="brand-meta">Emulador .NET / Structs &amp; Arrays</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btnSeedData" class="btn btn-primary" type="button"
+          title="Precarga 3 alumnos y 3 inscripciones de ejemplo">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 2v8" />
+            <polyline points="4.5 6.5 8 10 11.5 6.5" />
+            <path d="M3 13.5h10" />
+          </svg>
+          Cargar datos de prueba
+        </button>
+        <button id="btnReset" class="btn btn-danger-outline" type="button"
+          title="Limpia la memoria y reinicia el programa">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 8a5 5 0 1 0 1.46-3.54L3 6" />
+            <polyline points="3 2.5 3 6 6.5 6" />
+          </svg>
+          Reiniciar consola
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       WORKBENCH PRINCIPAL
+       ========================================================= -->
+  <main class="main-container">
+    <!-- PANEL IZQUIERDO: TERMINAL INTERACTIVA -->
+    <section class="terminal-card" aria-label="Terminal Interactiva de Consola C#">
+      <div class="terminal-titlebar">
+        <div class="terminal-title-group">
+          <span class="terminal-file-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.5 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V5.5L9.5 2z" />
+              <polyline points="9.5 2 9.5 5.5 13 5.5" />
+            </svg>
+          </span>
+          <span class="terminal-title">Program.cs</span>
+          <span class="terminal-cmd-tag">dotnet run</span>
+        </div>
+        <div id="terminalStatus" class="terminal-status">En ejecución</div>
+      </div>
+
+      <div id="terminalOutput" class="terminal-output" role="log" aria-live="polite"></div>
+
+      <div class="terminal-footer">
+        <form id="terminalForm" class="terminal-input-form" autocomplete="off">
+          <span class="prompt-symbol" aria-hidden="true">&gt;</span>
+          <input id="terminalInput" class="terminal-input" type="text"
+            placeholder="Escriba una opción y presione Enter..." aria-label="Entrada de consola" autofocus />
+          <button id="btnSend" class="btn-send" type="submit">Enviar</button>
+        </form>
+
+        <div id="quickChips" class="quick-chips" aria-label="Atajos rápidos de consola"></div>
+      </div>
+    </section>
+
+    <!-- PANEL DERECHO: INSPECTOR DE MEMORIA -->
+    <aside class="inspector-panel" aria-label="Inspector de Memoria en Vivo">
+      <div class="stats-grid">
+        <div id="statAlumnosCard" class="stat-card">
+          <span class="stat-label">Alumnos</span>
+          <div id="statAlumnos" class="stat-value">0 <span>/ 100</span></div>
+        </div>
+        <div id="statInscripcionesCard" class="stat-card">
+          <span class="stat-label">Inscripciones</span>
+          <div id="statInscripciones" class="stat-value">0 <span>/ 300</span></div>
+        </div>
+        <div id="statCursosCard" class="stat-card">
+          <span class="stat-label">Cursos</span>
+          <div id="statCursos" class="stat-value">3 <span>/ 3</span></div>
+        </div>
+      </div>
+
+      <div class="inspector-card">
+        <div class="inspector-header">
+          <div class="tabs-bar" role="tablist">
+            <button class="tab-btn active" data-tab="alumnos" role="tab" aria-selected="true"
+              type="button">Alumnos[]</button>
+            <button class="tab-btn" data-tab="inscripciones" role="tab" aria-selected="false"
+              type="button">Inscripciones[]</button>
+            <button class="tab-btn" data-tab="cursos" role="tab" aria-selected="false" type="button">Cursos[]</button>
+          </div>
+        </div>
+
+        <div id="inspectorList" class="inspector-list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- CONTENEDOR DE TOASTS -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+</body>
+
+</html>
